@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types of Intelligence · Reading A2+</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#24262c;font:1.15rem/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:clamp(1rem,5vw,3rem)}
+h1{font-size:clamp(1.6rem,5vw,2.35rem);line-height:1.15;margin:0 0 .85rem}
+p{margin:0 0 1.4rem;font-size:clamp(1.2rem,3vw,1.45rem)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;margin-bottom:.7rem;font-weight:650}
+.options{display:grid;gap:.5rem}
+label,button{border:1px solid #d7dbe1;border-radius:9px;background:white;color:inherit}
+label{display:flex;align-items:center;gap:.65rem;padding:.55rem .75rem;cursor:pointer}
+label:has(input:checked){background:#f0f3f8;border-color:#506685}
+input{margin:0;accent-color:#405878}
+nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+button{font:inherit;padding:.45rem .75rem;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+#download{margin-top:.8rem}
+:focus-visible{outline:2px solid #405878;outline-offset:3px}
+</style>
+<main>
+  <section id="story"></section>
+  <nav aria-label="Profiles">
+    <button id="back">← Back</button>
+    <span id="position" aria-live="polite"></span>
+    <button id="next">Next →</button>
+  </nav>
+  <button id="download" lang="ru">Скачать мои ответы</button>
+</main>
+<script>
+const stories = [
+  {
+    "title": "Amir",
+    "passage": "Amir is good at remembering tunes and keeping a steady beat. He can play a short tune on the keyboard after hearing it a few times. When he listens to a song he knows, he can usually tell when someone plays a wrong note.",
+    "options": [
+      "Musical",
+      "Verbal",
+      "Visual",
+      "Intrapersonal"
+    ]
+  },
+  {
+    "title": "Mia",
+    "passage": "Mia is good at understanding how other people feel. She often notices when someone is uncomfortable, even if they say they’re fine. In group projects, she makes sure that quiet students have a chance to share their ideas.",
+    "options": [
+      "Intrapersonal",
+      "Interpersonal",
+      "Verbal",
+      "Naturalistic"
+    ]
+  },
+  {
+    "title": "Leo",
+    "passage": "Leo is good at picturing things in his head. Before he moves the furniture in his room, he can imagine where each piece will fit and how the room will look. He also finds it easy to follow a map in an unfamiliar place.",
+    "options": [
+      "Logical-mathematical",
+      "Body",
+      "Naturalistic",
+      "Visual"
+    ]
+  },
+  {
+    "title": "Nora",
+    "passage": "Nora is good at working with numbers and finding patterns. She can compare prices quickly, even when the packets are different sizes. She enjoys number puzzles and can often explain the rule behind a pattern.",
+    "options": [
+      "Interpersonal",
+      "Musical",
+      "Logical-mathematical",
+      "Visual"
+    ]
+  },
+  {
+    "title": "Anna",
+    "passage": "Anna is good at recognising birds and plants. She can tell two similar birds apart by the shape of their beaks or the sound they make. She also knows which trees grow near her house and can identify them by their leaves.",
+    "options": [
+      "Visual",
+      "Naturalistic",
+      "Logical-mathematical",
+      "Musical"
+    ]
+  },
+  {
+    "title": "Sofia",
+    "passage": "Sofia is good at understanding her own feelings. When she gets upset, she can usually say what is really bothering her. She knows which situations make her nervous and what helps her feel calmer.",
+    "options": [
+      "Interpersonal",
+      "Body",
+      "Intrapersonal",
+      "Verbal"
+    ]
+  },
+  {
+    "title": "Noah",
+    "passage": "Noah is good at explaining things in simple words. His classmates ask him to explain new games because he gives clear instructions and useful examples. He also writes short stories with dialogue that sounds like real conversation.",
+    "options": [
+      "Body",
+      "Musical",
+      "Interpersonal",
+      "Verbal"
+    ]
+  },
+  {
+    "title": "Eli",
+    "passage": "Eli is good at learning new movements. When he sees a dance step or a move in a sport, he can usually copy it after a few tries. He has good balance and can change direction quickly while he’s running.",
+    "options": [
+      "Body",
+      "Visual",
+      "Logical-mathematical",
+      "Naturalistic"
+    ]
+  },
+  {
+    "title": "Maya",
+    "passage": "Maya is good at solving problems step by step. If her friends need to share a bill or plan how much food to buy, she can work out the numbers quickly. She likes puzzles where she has to use several clues to find the answer.",
+    "options": [
+      "Naturalistic",
+      "Visual",
+      "Logical-mathematical",
+      "Interpersonal"
+    ]
+  },
+  {
+    "title": "Sam",
+    "passage": "Sam is good at telling stories. He knows which details will make people laugh or want to hear more. He also enjoys writing and can find the right words to describe a person or a place.",
+    "options": [
+      "Interpersonal",
+      "Verbal",
+      "Intrapersonal",
+      "Logical-mathematical"
+    ]
+  },
+  {
+    "title": "Ella",
+    "passage": "Ella is good at helping people work together. When two friends disagree, she listens to both of them and helps them find a plan they can both accept. She’s also good at making new people feel welcome in a group.",
+    "options": [
+      "Verbal",
+      "Logical-mathematical",
+      "Intrapersonal",
+      "Interpersonal"
+    ]
+  },
+  {
+    "title": "Luis",
+    "passage": "Luis is good at arranging pictures, shapes and colours. When he takes a photo, he can see where people should stand so that everyone is visible. He also enjoys drawing and can sketch the same object from different sides.",
+    "options": [
+      "Visual",
+      "Naturalistic",
+      "Verbal",
+      "Body"
+    ]
+  },
+  {
+    "title": "Jamie",
+    "passage": "Jamie is good at making and fixing things with his hands. He can work with tiny parts without dropping or breaking them. He enjoys building models and can make small, careful movements with his tools.",
+    "options": [
+      "Visual",
+      "Body",
+      "Naturalistic",
+      "Logical-mathematical"
+    ]
+  },
+  {
+    "title": "Inez",
+    "passage": "Inez is good at noticing what helps her learn. She knows when she needs a break, when she should ask for help and when she needs more time on her own. When she does well, she can usually explain what worked for her.",
+    "options": [
+      "Interpersonal",
+      "Musical",
+      "Verbal",
+      "Intrapersonal"
+    ]
+  },
+  {
+    "title": "Rosa",
+    "passage": "Rosa is good at noticing details in nature. She can recognise several kinds of frogs and knows where they are usually found. On walks, she often spots small animals or signs of them that most people walk past.",
+    "options": [
+      "Musical",
+      "Visual",
+      "Naturalistic",
+      "Intrapersonal"
+    ]
+  },
+  {
+    "title": "Max",
+    "passage": "Max is good at hearing small differences in music. He can tell when two people are singing different notes, even if both are very quiet. He also picks up new rhythms quickly and can clap them back after hearing them once.",
+    "options": [
+      "Musical",
+      "Interpersonal",
+      "Body",
+      "Logical-mathematical"
+    ]
+  }
+];
+const responses = Array(stories.length).fill(null);
+let index = 0;
+const story = document.querySelector('#story');
+const back = document.querySelector('#back');
+const next = document.querySelector('#next');
+
+function render(){
+  const {title, passage, options} = stories[index];
+  story.innerHTML = `<h1 tabindex="-1">${title}</h1><p>${passage}</p>
+    <fieldset><legend>Which type of intelligence best matches this person’s abilities?</legend>
+    <div class="options">${options.map((option,i)=>`<label><input type="radio" name="intelligence" value="${i}" ${responses[index]===i?'checked':''}>${option}</label>`).join('')}</div></fieldset>`;
+  document.querySelector('#position').textContent = `${index+1} / ${stories.length}`;
+  back.disabled = index===0;
+  next.disabled = index===stories.length-1;
+}
+function go(step){
+  index += step;
+  render();
+  story.querySelector('h1').focus();
+  window.scrollTo(0,0);
+}
+back.onclick = ()=>go(-1);
+next.onclick = ()=>go(1);
+story.addEventListener('change', event=>{
+  if(event.target.name==='intelligence') responses[index] = Number(event.target.value);
+});
+function exportAnswers(){
+  return stories.map(({title,options},i)=>`${i+1}. ${title} — ${options[responses[i]] ?? 'Без ответа'}`).join('\n');
+}
+document.querySelector('#download').onclick = ()=>{
+  const file = new Blob(['\uFEFF',exportAnswers()],{type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'My_Intelligence_Reading_Answers.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+render();
+</script>
+</html>
